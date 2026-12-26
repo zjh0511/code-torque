@@ -1,0 +1,38 @@
+{
+ "name": "碼力全開 Code Torque",
+ "short_name": "碼力全開",
+ "description": "用程式碼打造的 3D 賽車遊戲。手機與 iPad 可以當方向盤，電腦可以用鍵盤或手把。",
+ "lang": "zh-Hant",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#0c0e12",
+ "theme_color": "#0c0e12",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

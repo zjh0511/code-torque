@@ -1,0 +1,5 @@
+// 由 tools/web.mjs 產生，請勿手動修改
+const NAME = 'code-torque-927b4a9919fa', FILES = ["./","manifest.webmanifest","apple-touch-icon.png","icon-192.png","icon-512.png","icon-mask.png"];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(NAME).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => { e.waitUntil((async () => { const old = (await caches.keys()).filter((k) => k.startsWith('code-torque-') && k !== NAME); await Promise.all(old.map((k) => caches.delete(k))); await self.clients.claim(); if (old.length) for (const c of await self.clients.matchAll()) c.postMessage('fresh'); })()); });
+self.addEventListener('fetch', (e) => { const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return; const home = new URL('./', self.registration.scope).href, page = r.mode === 'navigate' && [home, home + 'index.html'].includes(r.url.split(/[?#]/)[0]); e.respondWith(caches.open(NAME).then((c) => c.match(page ? './' : r, { ignoreSearch: page })).then((m) => m || fetch(r))); });
